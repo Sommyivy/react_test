@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Access Bank Brand Colors */
+    --access-blue: 222 91% 25%;
+    --access-orange: 32 89% 52%;
+    --access-light-blue: 210 100% 97%;
+    --access-dark: 220 20% 15%;
+    
+    /* shadcn/ui Theme Variables */
+    --background: 0 0% 100%;
+    --foreground: 222 84% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 84% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 84% 5%;
+    --primary: 222 91% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 100% 97%;
+    --secondary-foreground: 222 91% 25%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 32 89% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 222 91% 25%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 32 89% 52%;
+    --primary-foreground: 222 47% 6%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 32 89% 52%;
+    --accent-foreground: 222 47% 6%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 32 89% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Monaco Editor Customization */
+.monaco-editor {
+  border-radius: var(--radius);
+}
+
+/* Status Badge Colors */
+.status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.status-badge-success {
+  @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400;
+}
+
+.status-badge-warning {
+  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400;
+}
+
+.status-badge-error {
+  @apply bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400;
+}
+
+.status-badge-info {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400;
+}
+
+.status-badge-neutral {
+  @apply bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-400;
+}
+
+/* Journey Stage Colors */
+.stage-acquire {
+  @apply bg-cyan-100 text-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-400;
+}
+
+.stage-activate {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400;
+}
+
+.stage-engage {
+  @apply bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400;
+}
+
+.stage-grow {
+  @apply bg-violet-100 text-violet-800 dark:bg-violet-900/30 dark:text-violet-400;
+}
+
+.stage-retain {
+  @apply bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400;
+}
+
+.stage-winback {
+  @apply bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400;
+}
+
+.stage-advocate {
+  @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400;
+}
+
+/* Data Source Type Icons */
+.ds-type-mssql { @apply text-blue-600; }
+.ds-type-oracle { @apply text-red-600; }
+.ds-type-postgresql { @apply text-indigo-600; }
+.ds-type-mysql { @apply text-orange-600; }
+.ds-type-api { @apply text-green-600; }
+.ds-type-360_store { @apply text-[#F28A1A]; }
+.ds-type-snowflake { @apply text-cyan-600; }
+.ds-type-redshift { @apply text-purple-600; }
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Card Hover Effect */
+.card-hover {
+  @apply transition-all duration-200;
+}
+
+.card-hover:hover {
+  @apply shadow-lg -translate-y-0.5;
+}
+
+/* Table Styles */
+.data-table {
+  @apply w-full text-sm;
+}
+
+.data-table th {
+  @apply px-4 py-3 text-left font-medium text-muted-foreground bg-muted/50;
+}
+
+.data-table td {
+  @apply px-4 py-3 border-b border-border;
+}
+
+.data-table tr:hover td {
+  @apply bg-muted/30;
+}
+
+/* Form Styles */
+.form-label {
+  @apply block text-sm font-medium text-foreground mb-1.5;
+}
+
+.form-input {
+  @apply w-full px-3 py-2 rounded-md border border-input bg-background text-sm;
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+  @apply placeholder:text-muted-foreground;
+}
+
+/* Button Variants */
+.btn-icon {
+  @apply inline-flex items-center justify-center w-8 h-8 rounded-md;
+  @apply hover:bg-muted transition-colors;
+}
+
+/* Sidebar */
+.sidebar-item {
+  @apply flex items-center gap-3 px-3 py-2 rounded-md text-sm;
+  @apply text-muted-foreground hover:text-foreground hover:bg-muted;
+  @apply transition-colors cursor-pointer;
+}
+
+.sidebar-item-active {
+  @apply bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary;
+}
+
+/* Stats Card */
+.stats-card {
+  @apply p-6 rounded-xl border bg-card;
+}
+
+.stats-card-icon {
+  @apply w-12 h-12 rounded-lg flex items-center justify-center;
+  @apply bg-primary/10 text-primary;
+}
+
+/* Code Block */
+.code-block {
+  @apply font-mono text-sm bg-muted p-4 rounded-md overflow-x-auto;
+}
+
+/* Toast */
+.toast-container {
+  @apply fixed bottom-4 right-4 z-50 flex flex-col gap-2;
+}
